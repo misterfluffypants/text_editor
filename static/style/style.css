@@ -1,0 +1,148 @@
+:root {
+    --bg: #1e1e2e;
+    --fg: #dcdcde;
+    --muted: #9aa0a6;
+    --gutter: #2b2b3a;
+    --accent: #4fc3f7;
+    --status: #14141a;
+    --light-bg: #f6f6f7;
+    --light-fg: #111;
+    --light-gutter: #e9e9ea;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.editor-wrap {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    color: var(--fg);
+    transition: background .2s, color .2s;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.btn {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: inherit;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn:hover {
+    opacity: .9;
+}
+
+.toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+.gutter {
+    width: 56px;
+    padding: 8px 6px;
+    box-sizing: border-box;
+    background: var(--gutter);
+    color: var(--muted);
+    font-family: monospace;
+    font-size: 13px;
+    line-height: 18px;
+    overflow: hidden;
+    text-align: right;
+    user-select: none;
+    white-space: pre-line;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.editor-pane {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+textarea.code {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    resize: none;
+    border: 0;
+    outline: none;
+    font-family: "Courier New", Consolas, Menlo, Monaco, monospace;
+    font-size: 13px;
+    line-height: 18px;
+    padding: 8px;
+    box-sizing: border-box;
+    color: var(--fg);
+    background: transparent;
+    white-space: pre;
+    overflow: auto;
+    caret-color: var(--accent);
+    word-wrap: normal;
+    overflow-wrap: normal;
+}
+
+.statusbar {
+    height: 28px;
+    padding: 4px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--status);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.hidden {
+    display: none;
+}
+
+.light {
+    --bg: var(--light-bg);
+    --fg: var(--light-fg);
+    --gutter: var(--light-gutter);
+    --status: #ededed;
+    --muted: #666;
+}
+
+/* scrollbar visuals */
+textarea.code::-webkit-scrollbar {
+    height: 12px;
+    width: 12px;
+}
+textarea.code::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 6px;
+}
+.gutter::-webkit-scrollbar {
+    display: none;
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Minimal Browser Code-like Editor</title>
+    <link rel="stylesheet" href="/static/style/style.css">
+</head>
+<body>
+<div id="app" class="editor-wrap" tabindex="0">
+    <div class="topbar">
+        <div class="toolbar-left">
+            <button id="saveBtn" class="btn" title="Save (download .txt)">Save</button>
+            <button id="openBtn" class="btn" title="Open new window (Ctrl+O)">New Window</button>
+            <button id="toggleTheme" class="btn" title="Toggle dark/light">Theme</button>
+            <label style="color:var(--muted);font-size:13px;margin-left:8px;">(Plain-text editor)</label>
+        </div>
+        <div class="toolbar-right">
+            <div id="info" style="font-family:monospace;color:var(--muted);font-size:13px">Lines: 1</div>
+        </div>
+    </div>
+
+    <div class="main">
+        <div id="gutter" class="gutter" aria-hidden="true">1</div>
+        <div class="editor-pane">
+            <textarea id="editor" class="code" spellcheck="false" wrap="off" autofocus></textarea>
+        </div>
+    </div>
+
+    <div class="statusbar">
+        <div id="pos">Ln 1, Col 1</div>
+        <div id="statusRight" style="display:flex;gap:8px;align-items:center">
+            <div style="font-family:monospace" id="undoInfo">Undo: 0</div>
+            <div style="font-family:monospace;color:var(--muted)">Shared via BroadcastChannel</div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script/script.js"></script>
+</body>
+</html>
